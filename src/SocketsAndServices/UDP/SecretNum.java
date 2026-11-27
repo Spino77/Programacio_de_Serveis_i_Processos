@@ -1,4 +1,4 @@
-package SocketsAndServices.Act2;
+package SocketsAndServices.UDP;
 
 public class SecretNum {
     /* Classe que genera números aleatoris per jugar a endivinar-los i els comprova

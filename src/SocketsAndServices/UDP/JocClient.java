@@ -1,4 +1,4 @@
-package SocketsAndServices.Act2;
+package SocketsAndServices.UDP;
 
 import java.io.IOException;
 import java.net.*;
@@ -18,14 +18,14 @@ public class JocClient {
     }
 
     public void runClient() throws IOException {
-        byte [] receivedData = new byte[1024];
+        byte [] receivedData = new byte[4];
         byte [] sendingData;
 
         sendingData = getFirstRequest();
         while (mustContinue(sendingData)) {
             DatagramPacket packet = new DatagramPacket(sendingData,sendingData.length,serverIP,serverPort);
             socket.send(packet);
-            packet = new DatagramPacket(receivedData,1024);
+            packet = new DatagramPacket(receivedData,4);
             socket.receive(packet);
             sendingData = getDataToRequest(packet.getData(), packet.getLength());
         }

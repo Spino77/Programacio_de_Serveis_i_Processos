@@ -1,4 +1,4 @@
-package SocketsAndServices.Act2;
+package SocketsAndServices.UDP;
 
 import java.io.IOException;
 import java.net.DatagramPacket;
@@ -14,7 +14,7 @@ public class JocServer {
     //Instanciar el socket
     public void init(int port) throws SocketException {
         socket = new DatagramSocket(port);
-        this.secretNum = new SecretNum(100);
+        this.secretNum = new SecretNum(10000);
     }
 
     public void runServer() throws IOException {
