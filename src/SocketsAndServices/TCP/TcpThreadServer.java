@@ -12,6 +12,7 @@ import java.util.logging.Logger;
 public class TcpThreadServer extends Thread {
     private Socket clientSocket;
     private Scanner sc = new Scanner(System.in);
+    private TCPSecretNum secretNum = new TCPSecretNum(10);
 
     public TcpThreadServer(Socket clientSocket) {
         this.clientSocket = clientSocket;
@@ -19,7 +20,7 @@ public class TcpThreadServer extends Thread {
 
     public void run() {
         boolean farewellMessage=false;
-        String clientMessage="client connectat...";
+        String clientMessage = "0";
         BufferedReader in=null;
         PrintStream out=null;
         try {
@@ -29,13 +30,13 @@ public class TcpThreadServer extends Thread {
             do{
                 //processem el missatge del client i generem la resposta. Si
                 //clientMessage és buida generarem el missatge de benvinguda
-                String dataToSend = processData(clientMessage);
+                //clientMessage = in.read();
+                String dataToSend = (processData(clientMessage));
                 out.println(dataToSend);
                 out.flush();
-                System.out.println("waiting...");
                 clientMessage=in.readLine();
                 farewellMessage = isFarewellMessage(clientMessage);
-            }while((clientMessage) != null && !farewellMessage);
+            }while(!farewellMessage);
         } catch (IOException ex) {
             Logger.getLogger(TcpSocketServer.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -44,14 +45,11 @@ public class TcpThreadServer extends Thread {
     }
 
     private String processData(String data) {
-        System.out.println("Clientt$ " + data);
-        System.out.print("$ ");
-        return sc.nextLine();
+        return String.valueOf(secretNum.comprova(Integer.parseInt(data)));
     }
 
     private boolean isFarewellMessage(String msg) {
-        if(msg.equals("bye")) return true;
-        else return false;
+        return Integer.parseInt(msg) == -1;
     }
 
     private void closeClient(Socket clientSocket){

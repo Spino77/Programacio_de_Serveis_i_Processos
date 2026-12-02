@@ -1,6 +1,6 @@
 package SocketsAndServices.TCP;
 
-public class SecretNumTCP {
+public class TCPSecretNum {
     /* Classe que genera números aleatoris per jugar a endivinar-los i els comprova
      * amb el mètode comprova que retorna 0 si és encertat, 1 si és el número a buscar és més petit,
      * i 2 si el número buscat és més gran.
@@ -8,11 +8,11 @@ public class SecretNumTCP {
 
     private int num;
 
-    public SecretNumTCP() {
+    public TCPSecretNum() {
         num = 0;
     }
 
-    public SecretNumTCP(int n) {
+    public TCPSecretNum(int n) {
         pensa(n);
     }
 

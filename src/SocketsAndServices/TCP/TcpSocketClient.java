@@ -16,7 +16,7 @@ public class TcpSocketClient {
 
     public void connect(String address, int port) {
         String serverData;
-        String request;
+        int request;
         boolean continueConnected=true;
         Socket socket;
         BufferedReader in;
@@ -35,7 +35,6 @@ public class TcpSocketClient {
                 out.flush(); //assegurem que s'envia
                 //comprovem si la petició és un petició de finalització i en cas
                 //que ho sigui ens preparem per sortir del bucle
-                System.out.println("waiting...");
                 continueConnected = mustFinish(request);
             }
 
@@ -48,15 +47,21 @@ public class TcpSocketClient {
 
     }
 
-    private boolean mustFinish(String request) {
-        if(request.equals("bye")) return false;
-        else return true;
+    private boolean mustFinish(int request) {
+        return request != -1;
     }
 
-    private String getRequest(String serverData) {
-        System.out.println("servidor$ " + serverData);
+    private int getRequest(String serverData) {
+        int resultatComprovacio = Integer.parseInt(serverData);
+        if (resultatComprovacio == 0) {
+            System.out.println("Has posat el numero correcte :)");
+        } else if (resultatComprovacio == 1) {
+            System.out.println("El numero correcte es més petit.");
+        } else if (resultatComprovacio == 2) {
+            System.out.println("El numero correcte es més gran.");
+        }
         System.out.print("$ ");
-        return sc.nextLine();
+        return sc.nextInt();
     }
 
     private void close(Socket socket){
