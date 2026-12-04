@@ -45,7 +45,11 @@ public class TcpThreadServer extends Thread {
     }
 
     private String processData(String data) {
-        return String.valueOf(secretNum.comprova(Integer.parseInt(data)));
+        if (Integer.parseInt(data) == 0) {
+            return String.valueOf(-1);
+        } else {
+            return String.valueOf(secretNum.comprova(Integer.parseInt(data)));
+        }
     }
 
     private boolean isFarewellMessage(String msg) {

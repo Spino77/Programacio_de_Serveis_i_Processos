@@ -59,6 +59,8 @@ public class TcpSocketClient {
             System.out.println("El numero correcte es més petit.");
         } else if (resultatComprovacio == 2) {
             System.out.println("El numero correcte es més gran.");
+        } else if (resultatComprovacio == -1) {
+            System.out.println("Benvingut al joc :)");
         }
         System.out.print("$ ");
         return sc.nextInt();
