@@ -12,7 +12,7 @@ import java.util.logging.Logger;
 public class TcpThreadServer extends Thread {
     private Socket clientSocket;
     private Scanner sc = new Scanner(System.in);
-    private TCPSecretNum secretNum = new TCPSecretNum(10);
+    private TCPSecretNum secretNum = new TCPSecretNum(1000);
 
     public TcpThreadServer(Socket clientSocket) {
         this.clientSocket = clientSocket;
