@@ -132,7 +132,7 @@ public class ClientTcpAdivina_Obj extends Thread {
         System.out.println("Nom jugador:");
         jugador = sip.next();
 
-        ClientTcpAdivina_Obj clientTcp = new ClientTcpAdivina_Obj(ipSrv,5559);
+        ClientTcpAdivina_Obj clientTcp = new ClientTcpAdivina_Obj(ipSrv,5558);
         clientTcp.Nom = jugador;
         clientTcp.start();
 

@@ -51,7 +51,7 @@ public class SrvTcpAdivina_Obj {
         Thread thTcp = new Thread(() -> srv.listen());
         thTcp.start();
         //srv.listen();
-        SrvMulticastTauler_Obj srvMulti = new SrvMulticastTauler_Obj("224.0.12.111",5559,srv.getTauler());
+        SrvMulticastTauler_Obj srvMulti = new SrvMulticastTauler_Obj("224.0.12.111",5558,srv.getTauler());
         Thread thMulticast = new Thread(() -> {
             try {
                 srvMulti.runServer();
